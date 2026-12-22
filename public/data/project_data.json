@@ -1,0 +1,1593 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Villa Dentelle Oblique",
+    "location": {
+      "fr": "Palmeraie, Marrakech · Maroc",
+      "ar": "النخيل، مراكش · المغرب",
+      "en": "Palmeraie, Marrakesh · Morocco"
+    },
+    "default_language": "fr"
+  },
+  "kpis": {
+    "plot_width_m": 52.0,
+    "plot_depth_m": 40.0,
+    "plot_area_m2": 2080.0,
+    "metric_scale": "1:1",
+    "oblique_rotation_deg": 22.5,
+    "cantilever_m": 4.2,
+    "oculus_radius_m": 4.2,
+    "y_columns": 8,
+    "voronoi_panels": 12,
+    "panel_joint_mm": 20.0,
+    "stair_risers": 24,
+    "pv_panels": 16,
+    "triangles": 247397,
+    "web3d_payload_mb": 52.116,
+    "glb_bytes": 34952336,
+    "visual_qa_passed": 7,
+    "visual_qa_total": 8,
+    "technical_qa_passed": 9,
+    "technical_qa_total": 9,
+    "visual_qa_note": "Original approval 8/8; seven unchanged views retain independent approval, revised CAM05 has numerical rendering QA and awaits independent reapproval.",
+    "stair_riser_mm": 179.1666667,
+    "stair_going_mm": 275,
+    "stair_clear_width_m": 1.35
+  },
+  "chapters": [
+    {
+      "id": "hero",
+      "title": {
+        "fr": "Le prototype",
+        "ar": "النموذج",
+        "en": "The prototype"
+      }
+    },
+    {
+      "id": "genesis",
+      "title": {
+        "fr": "Genèse",
+        "ar": "النشأة",
+        "en": "Genesis"
+      }
+    },
+    {
+      "id": "engineering",
+      "title": {
+        "fr": "Ingénierie sculpturale",
+        "ar": "الهندسة النحتية",
+        "en": "Sculptural engineering"
+      }
+    },
+    {
+      "id": "web3d",
+      "title": {
+        "fr": "Maquette interactive",
+        "ar": "النموذج التفاعلي",
+        "en": "Interactive model"
+      }
+    },
+    {
+      "id": "gallery",
+      "title": {
+        "fr": "Galerie",
+        "ar": "المعرض",
+        "en": "Gallery"
+      }
+    },
+    {
+      "id": "materials",
+      "title": {
+        "fr": "Matières",
+        "ar": "المواد",
+        "en": "Materiality"
+      }
+    },
+    {
+      "id": "feedback",
+      "title": {
+        "fr": "Validation client",
+        "ar": "اعتماد العميل",
+        "en": "Client sign-off"
+      }
+    },
+    {
+      "id": "project",
+      "title": {
+        "fr": "Projet complet",
+        "ar": "المشروع كاملاً",
+        "en": "Entire project"
+      }
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "A01",
+      "page": 1,
+      "title": {
+        "fr": "Plan masse et hydraulique",
+        "ar": "المخطط العام وتصريف المياه",
+        "en": "Site plan & drainage"
+      },
+      "url": "/assets/blueprints/A01.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 256300
+    },
+    {
+      "id": "S01",
+      "page": 2,
+      "title": {
+        "fr": "Trame structurelle et fondations",
+        "ar": "الشبكة الإنشائية والأساسات",
+        "en": "Structural grid & foundations"
+      },
+      "url": "/assets/blueprints/S01.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 264768
+    },
+    {
+      "id": "A02",
+      "page": 3,
+      "title": {
+        "fr": "Plan du rez-de-chaussée",
+        "ar": "مخطط الطابق الأرضي",
+        "en": "Ground floor plan"
+      },
+      "url": "/assets/blueprints/A02.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 202654
+    },
+    {
+      "id": "A03",
+      "page": 4,
+      "title": {
+        "fr": "Plan de l’étage oblique",
+        "ar": "مخطط الطابق العلوي المائل",
+        "en": "Oblique first floor plan"
+      },
+      "url": "/assets/blueprints/A03.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 232722
+    },
+    {
+      "id": "A04",
+      "page": 5,
+      "title": {
+        "fr": "Plan de toiture",
+        "ar": "مخطط السقف",
+        "en": "Roof plan"
+      },
+      "url": "/assets/blueprints/A04.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 225816
+    },
+    {
+      "id": "A05",
+      "page": 6,
+      "title": {
+        "fr": "Élévations sud et nord",
+        "ar": "الواجهتان الجنوبية والشمالية",
+        "en": "South & north elevations"
+      },
+      "url": "/assets/blueprints/A05.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 238130
+    },
+    {
+      "id": "A06",
+      "page": 7,
+      "title": {
+        "fr": "Élévations est et ouest",
+        "ar": "الواجهتان الشرقية والغربية",
+        "en": "East & west elevations"
+      },
+      "url": "/assets/blueprints/A06.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 210292
+    },
+    {
+      "id": "A07",
+      "page": 8,
+      "title": {
+        "fr": "Coupes A–A et B–B",
+        "ar": "المقاطع أ–أ وب–ب",
+        "en": "Sections A–A & B–B"
+      },
+      "url": "/assets/blueprints/A07.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 210482
+    },
+    {
+      "id": "D01",
+      "page": 9,
+      "title": {
+        "fr": "Détails constructifs",
+        "ar": "التفاصيل الإنشائية",
+        "en": "Construction details"
+      },
+      "url": "/assets/blueprints/D01.webp",
+      "width": 1600,
+      "height": 1132,
+      "bytes": 298606
+    }
+  ],
+  "blueprint_download_url": "/api/downloads/blueprints",
+  "comparisons": [
+    {
+      "id": "south",
+      "title": {
+        "fr": "Façade sud",
+        "ar": "الواجهة الجنوبية",
+        "en": "South façade"
+      },
+      "before": {
+        "url": "/assets/blueprints/A05.webp",
+        "label": {
+          "fr": "Élévations sud et nord",
+          "ar": "الواجهتان الجنوبية والشمالية",
+          "en": "South & north elevations"
+        }
+      },
+      "after": {
+        "url": "/assets/renders/CAM_01_HERO_GOLD_2400.webp",
+        "label": {
+          "fr": "La villa à l’heure dorée",
+          "ar": "الفيلا في الساعة الذهبية",
+          "en": "Golden hour hero"
+        }
+      },
+      "plate_id": "A05",
+      "render_id": "CAM_01_HERO_GOLD"
+    },
+    {
+      "id": "ground",
+      "title": {
+        "fr": "Rez-de-chaussée",
+        "ar": "الطابق الأرضي",
+        "en": "Ground floor"
+      },
+      "before": {
+        "url": "/assets/blueprints/A02.webp",
+        "label": {
+          "fr": "Plan du rez-de-chaussée",
+          "ar": "مخطط الطابق الأرضي",
+          "en": "Ground floor plan"
+        }
+      },
+      "after": {
+        "url": "/assets/renders/CAM_05_OCULUS_SALON_2400.webp",
+        "label": {
+          "fr": "Salon sous l’oculus",
+          "ar": "الصالون أسفل الفتحة الدائرية",
+          "en": "Oculus salon"
+        }
+      },
+      "plate_id": "A02",
+      "render_id": "CAM_05_OCULUS_SALON"
+    },
+    {
+      "id": "first",
+      "title": {
+        "fr": "Étage oblique",
+        "ar": "الطابق العلوي المائل",
+        "en": "Oblique first floor"
+      },
+      "before": {
+        "url": "/assets/blueprints/A03.webp",
+        "label": {
+          "fr": "Plan de l’étage oblique",
+          "ar": "مخطط الطابق العلوي المائل",
+          "en": "Oblique first floor plan"
+        }
+      },
+      "after": {
+        "url": "/assets/renders/CAM_06_MASTER_SUITE_2400.webp",
+        "label": {
+          "fr": "Suite parentale oblique",
+          "ar": "الجناح الرئيسي المائل",
+          "en": "Oblique master suite"
+        }
+      },
+      "plate_id": "A03",
+      "render_id": "CAM_06_MASTER_SUITE"
+    },
+    {
+      "id": "roof",
+      "title": {
+        "fr": "Toiture et domaine",
+        "ar": "السقف والموقع",
+        "en": "Roof & estate"
+      },
+      "before": {
+        "url": "/assets/blueprints/A04.webp",
+        "label": {
+          "fr": "Plan de toiture",
+          "ar": "مخطط السقف",
+          "en": "Roof plan"
+        }
+      },
+      "after": {
+        "url": "/assets/renders/CAM_04_AERIAL_PALMERAIE_2400.webp",
+        "label": {
+          "fr": "Vue aérienne de la Palmeraie",
+          "ar": "إطلالة جوية على النخيل",
+          "en": "Aerial Palmeraie"
+        }
+      },
+      "plate_id": "A04",
+      "render_id": "CAM_04_AERIAL_PALMERAIE"
+    }
+  ],
+  "modules": [
+    {
+      "id": "voronoi",
+      "title": {
+        "fr": "Panneau dentelle Voronoï",
+        "ar": "لوح فورونوي مخرّم من BFUP",
+        "en": "Voronoi lace panel"
+      },
+      "description": {
+        "fr": "Un module de béton fibré ultra-hautes performances, ajouré pour filtrer la lumière.",
+        "ar": "لوح من الخرسانة الليفية فائقة الأداء يرشّح الضوء عبر فتحاته.",
+        "en": "An ultra-high-performance fibre-reinforced concrete module with openings that filter light."
+      },
+      "material": {
+        "fr": "BFUP blanc C130/150",
+        "ar": "خرسانة BFUP بيضاء C130/150",
+        "en": "White C130/150 UHPFRC"
+      },
+      "count": 12,
+      "dimensions_m": [
+        4.0,
+        0.12,
+        3.5
+      ],
+      "engineering_codes": [
+        "NF P 18-710"
+      ],
+      "specs": [
+        {
+          "label": {
+            "fr": "Largeur × hauteur × épaisseur",
+            "ar": "العرض × الارتفاع × السماكة",
+            "en": "Width × height × thickness"
+          },
+          "value": "4.00 × 3.50 × 0.12 m"
+        },
+        {
+          "label": {
+            "fr": "Joint",
+            "ar": "الفاصل",
+            "en": "Joint"
+          },
+          "value": "20 mm"
+        }
+      ],
+      "url": "/assets/modules/voronoi.webp",
+      "width": 1400,
+      "height": 1400,
+      "bytes": 74494
+    },
+    {
+      "id": "column",
+      "title": {
+        "fr": "Colonne arborescente en Y",
+        "ar": "عمود متفرّع على شكل Y",
+        "en": "Arborescent Y-column"
+      },
+      "description": {
+        "fr": "Une silhouette bifurquée qui relie le socle au volume oblique.",
+        "ar": "هيكل متفرع يربط القاعدة بالكتلة العلوية المائلة.",
+        "en": "A branching silhouette connecting the plinth to the oblique volume."
+      },
+      "material": {
+        "fr": "BFUP C130/150",
+        "ar": "خرسانة BFUP C130/150",
+        "en": "C130/150 UHPFRC"
+      },
+      "count": 8,
+      "dimensions_m": [
+        1.6,
+        1.6,
+        4.0
+      ],
+      "engineering_codes": [
+        "EN 1992-1-1 (Eurocode 2)",
+        "NF P 18-710"
+      ],
+      "specs": [
+        {
+          "label": {
+            "fr": "Largeur × profondeur × hauteur",
+            "ar": "العرض × العمق × الارتفاع",
+            "en": "Width × depth × height"
+          },
+          "value": "1.60 × 1.60 × 4.00 m"
+        }
+      ],
+      "url": "/assets/modules/column.webp",
+      "width": 1400,
+      "height": 1400,
+      "bytes": 38002
+    },
+    {
+      "id": "firepit",
+      "title": {
+        "fr": "Salon autour du foyer",
+        "ar": "جلسة دائرية حول الموقد",
+        "en": "Sunken fire pit lounge"
+      },
+      "description": {
+        "fr": "Un salon circulaire encastré dans la terrasse sud, entouré d’une assise basse.",
+        "ar": "جلسة دائرية غائرة في الشرفة الجنوبية مع مقاعد منخفضة.",
+        "en": "A circular lounge recessed into the south terrace, with low seating."
+      },
+      "material": {
+        "fr": "Travertin, assises en bouclé",
+        "ar": "ترافرتين ومقاعد من نسيج بوكليه",
+        "en": "Travertine and bouclé seating"
+      },
+      "count": 1,
+      "dimensions_m": [
+        5.2,
+        5.2,
+        0.9
+      ],
+      "engineering_codes": [
+        "EN 1992-1-1 (Eurocode 2)"
+      ],
+      "specs": [
+        {
+          "label": {
+            "fr": "Diamètre",
+            "ar": "القطر",
+            "en": "Diameter"
+          },
+          "value": "Ø 5.20 m"
+        },
+        {
+          "label": {
+            "fr": "Cote du sol",
+            "ar": "منسوب الأرضية",
+            "en": "Floor datum"
+          },
+          "value": "-0.30 m"
+        }
+      ],
+      "url": "/assets/modules/firepit.webp",
+      "width": 1400,
+      "height": 1400,
+      "bytes": 145924
+    },
+    {
+      "id": "portal",
+      "title": {
+        "fr": "Portail pivotant",
+        "ar": "بوابة محورية",
+        "en": "Pivot portal"
+      },
+      "description": {
+        "fr": "Un seuil sculptural en noyer cannelé et bronze sombre.",
+        "ar": "عتبة نحتية من خشب الجوز المحزز والبرونز الداكن.",
+        "en": "A sculptural threshold in fluted walnut and dark bronze."
+      },
+      "material": {
+        "fr": "Noyer cannelé, bronze",
+        "ar": "خشب الجوز المحزز والبرونز",
+        "en": "Fluted walnut and bronze"
+      },
+      "count": 1,
+      "dimensions_m": [
+        1.6,
+        0.18,
+        3.5
+      ],
+      "engineering_codes": [],
+      "specs": [
+        {
+          "label": {
+            "fr": "Largeur × profondeur × hauteur",
+            "ar": "العرض × العمق × الارتفاع",
+            "en": "Width × depth × height"
+          },
+          "value": "1.60 × 0.18 × 3.50 m"
+        }
+      ],
+      "url": "/assets/modules/portal.webp",
+      "width": 1400,
+      "height": 1400,
+      "bytes": 62790
+    }
+  ],
+  "renders": [
+    {
+      "id": "CAM_01_HERO_GOLD",
+      "title": {
+        "fr": "La villa à l’heure dorée",
+        "ar": "الفيلا في الساعة الذهبية",
+        "en": "Golden hour hero"
+      },
+      "description": {
+        "fr": "Travertin, dentelle et reflets du bassin.",
+        "ar": "الترافرتين والواجهة المخرّمة وانعكاسات الحوض.",
+        "en": "Travertine, sculptural lace and pool reflections."
+      },
+      "category": "exterior",
+      "mood": "golden_hour",
+      "thumb_url": "/assets/renders/CAM_01_HERO_GOLD_800.webp",
+      "full_url": "/assets/renders/CAM_01_HERO_GOLD_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_01_HERO_GOLD_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 23838
+      },
+      "full": {
+        "url": "/assets/renders/CAM_01_HERO_GOLD_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 161820
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    },
+    {
+      "id": "CAM_02_TWILIGHT_BLUE",
+      "title": {
+        "fr": "Crépuscule bleu",
+        "ar": "ساعة الغروب الزرقاء",
+        "en": "Blue hour twilight"
+      },
+      "description": {
+        "fr": "La lumière intérieure anime la façade au crépuscule.",
+        "ar": "الإضاءة الداخلية تضفي الحياة على الواجهة عند الغسق.",
+        "en": "Interior lighting enlivens the façade at dusk."
+      },
+      "category": "exterior",
+      "mood": "blue_hour",
+      "thumb_url": "/assets/renders/CAM_02_TWILIGHT_BLUE_800.webp",
+      "full_url": "/assets/renders/CAM_02_TWILIGHT_BLUE_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_02_TWILIGHT_BLUE_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 31718
+      },
+      "full": {
+        "url": "/assets/renders/CAM_02_TWILIGHT_BLUE_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 193316
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    },
+    {
+      "id": "CAM_03_MACRO_DENTELLE",
+      "title": {
+        "fr": "La dentelle BFUP",
+        "ar": "تفاصيل الخرسانة المخرّمة",
+        "en": "BFUP lace detail"
+      },
+      "description": {
+        "fr": "Épaisseur, ombre et texture du panneau.",
+        "ar": "سماكة اللوح وظلاله وملمسه.",
+        "en": "Panel thickness, shadow and texture."
+      },
+      "category": "exterior",
+      "mood": "golden_hour",
+      "thumb_url": "/assets/renders/CAM_03_MACRO_DENTELLE_800.webp",
+      "full_url": "/assets/renders/CAM_03_MACRO_DENTELLE_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_03_MACRO_DENTELLE_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 17850
+      },
+      "full": {
+        "url": "/assets/renders/CAM_03_MACRO_DENTELLE_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 99382
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    },
+    {
+      "id": "CAM_04_AERIAL_PALMERAIE",
+      "title": {
+        "fr": "Vue aérienne de la Palmeraie",
+        "ar": "إطلالة جوية على النخيل",
+        "en": "Aerial Palmeraie"
+      },
+      "description": {
+        "fr": "Le plan oblique, les jardins et la toiture.",
+        "ar": "المخطط المائل والحدائق والسقف.",
+        "en": "The oblique plan, gardens and roof."
+      },
+      "category": "exterior",
+      "mood": "golden_hour",
+      "thumb_url": "/assets/renders/CAM_04_AERIAL_PALMERAIE_800.webp",
+      "full_url": "/assets/renders/CAM_04_AERIAL_PALMERAIE_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_04_AERIAL_PALMERAIE_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 35342
+      },
+      "full": {
+        "url": "/assets/renders/CAM_04_AERIAL_PALMERAIE_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 284848
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    },
+    {
+      "id": "CAM_05_OCULUS_SALON",
+      "title": {
+        "fr": "Salon sous l’oculus",
+        "ar": "الصالون أسفل الفتحة الدائرية",
+        "en": "Oculus salon"
+      },
+      "description": {
+        "fr": "L’anneau circulaire, l’escalier et le salon en double hauteur.",
+        "ar": "الحلقة الدائرية والسلم والصالون مزدوج الارتفاع.",
+        "en": "The circular ring, stair and double-height salon."
+      },
+      "category": "interior",
+      "mood": "daylight",
+      "thumb_url": "/assets/renders/CAM_05_OCULUS_SALON_800.webp",
+      "full_url": "/assets/renders/CAM_05_OCULUS_SALON_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_05_OCULUS_SALON_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 17684
+      },
+      "full": {
+        "url": "/assets/renders/CAM_05_OCULUS_SALON_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 111964
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ],
+      "revision": "Hero stair rebuild — revised render; geometry QA verified."
+    },
+    {
+      "id": "CAM_06_MASTER_SUITE",
+      "title": {
+        "fr": "Suite parentale oblique",
+        "ar": "الجناح الرئيسي المائل",
+        "en": "Oblique master suite"
+      },
+      "description": {
+        "fr": "Le lit, les textiles et la lumière filtrée.",
+        "ar": "السرير والمنسوجات والضوء المتسلل.",
+        "en": "Bedding, textiles and filtered light."
+      },
+      "category": "interior",
+      "mood": "daylight",
+      "thumb_url": "/assets/renders/CAM_06_MASTER_SUITE_800.webp",
+      "full_url": "/assets/renders/CAM_06_MASTER_SUITE_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_06_MASTER_SUITE_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 13014
+      },
+      "full": {
+        "url": "/assets/renders/CAM_06_MASTER_SUITE_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 82870
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    },
+    {
+      "id": "CAM_07_WELLNESS_SPA",
+      "title": {
+        "fr": "Espace bien-être",
+        "ar": "فضاء الاسترخاء",
+        "en": "Wellness spa"
+      },
+      "description": {
+        "fr": "Tadelakt, bassin et lumière naturelle.",
+        "ar": "التادلاكت والحوض والضوء الطبيعي.",
+        "en": "Tadelakt, plunge pool and natural light."
+      },
+      "category": "interior",
+      "mood": "daylight",
+      "thumb_url": "/assets/renders/CAM_07_WELLNESS_SPA_800.webp",
+      "full_url": "/assets/renders/CAM_07_WELLNESS_SPA_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_07_WELLNESS_SPA_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 9318
+      },
+      "full": {
+        "url": "/assets/renders/CAM_07_WELLNESS_SPA_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 71022
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    },
+    {
+      "id": "CAM_08_NORTH_PORTAL",
+      "title": {
+        "fr": "Portail et arrivée nord",
+        "ar": "البوابة والمدخل الشمالي",
+        "en": "North arrival portal"
+      },
+      "description": {
+        "fr": "Le seuil en travertin et le pivot en noyer.",
+        "ar": "عتبة الترافرتين والبوابة المحورية من الجوز.",
+        "en": "The travertine threshold and walnut pivot."
+      },
+      "category": "exterior",
+      "mood": "golden_hour",
+      "thumb_url": "/assets/renders/CAM_08_NORTH_PORTAL_800.webp",
+      "full_url": "/assets/renders/CAM_08_NORTH_PORTAL_2400.webp",
+      "thumb": {
+        "url": "/assets/renders/CAM_08_NORTH_PORTAL_800.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 12536
+      },
+      "full": {
+        "url": "/assets/renders/CAM_08_NORTH_PORTAL_2400.webp",
+        "width": 2400,
+        "height": 1350,
+        "bytes": 118362
+      },
+      "approved_source_dimensions": [
+        3840,
+        2160
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "MAT_BFUP_WHITE",
+      "title": {
+        "fr": "BFUP blanc mat",
+        "ar": "خرسانة BFUP بيضاء مطفأة",
+        "en": "Matte white UHPFRC"
+      },
+      "description": {
+        "fr": "Béton fibré, pores fins, aspect minéral.",
+        "ar": "خرسانة ليفية بمسام دقيقة ومظهر معدني طبيعي.",
+        "en": "Fibre-reinforced concrete with fine pores and a mineral finish."
+      },
+      "hex": "#E3E0D9",
+      "pbr": {
+        "base_color_hex": "#E3E0D9",
+        "roughness_range": [
+          0.48,
+          0.62
+        ],
+        "metallic": 0.0,
+        "ior": 1.5,
+        "uv_tile_m": 2.0,
+        "normal_strength": 0.25
+      }
+    },
+    {
+      "id": "MAT_TRAVERTINE_HONED",
+      "title": {
+        "fr": "Travertin de l’Atlas",
+        "ar": "ترافرتين الأطلس",
+        "en": "Atlas travertine"
+      },
+      "description": {
+        "fr": "Pierre crème adoucie, joints en retrait.",
+        "ar": "حجر كريمي مصقول بلمسة ناعمة وفواصل غائرة.",
+        "en": "Honed cream stone with recessed joints."
+      },
+      "hex": "#D8CBB8",
+      "pbr": {
+        "base_color_hex": "#D8CBB8",
+        "roughness_range": [
+          0.38,
+          0.52
+        ],
+        "metallic": 0.0,
+        "ior": 1.52,
+        "uv_tile_m": 1.2,
+        "normal_strength": 0.3
+      }
+    },
+    {
+      "id": "MAT_WALNUT_FLUTED",
+      "title": {
+        "fr": "Noyer cannelé",
+        "ar": "جوز محزز",
+        "en": "Fluted walnut"
+      },
+      "description": {
+        "fr": "Bois huilé mat, rythme vertical.",
+        "ar": "خشب بملمس زيتي مطفأ وإيقاع عمودي.",
+        "en": "Matte oiled wood with vertical fluting."
+      },
+      "hex": "#5C3A24",
+      "pbr": {
+        "base_color_hex": "#5C3A24",
+        "roughness_range": [
+          0.42,
+          0.56
+        ],
+        "metallic": 0.0,
+        "ior": 1.48,
+        "uv_tile_m": 1.0,
+        "normal_strength": 0.45
+      }
+    },
+    {
+      "id": "MAT_BRONZE_CHARCOAL",
+      "title": {
+        "fr": "Bronze anthracite brossé",
+        "ar": "برونز داكن مصقول",
+        "en": "Brushed charcoal bronze"
+      },
+      "description": {
+        "fr": "Aluminium anodisé sombre, reflets subtils.",
+        "ar": "ألمنيوم مؤكسد داكن بانعكاسات خفيفة.",
+        "en": "Dark anodized aluminium with subtle reflections."
+      },
+      "hex": "#2B2623",
+      "pbr": {
+        "base_color_hex": "#2B2623",
+        "roughness_range": [
+          0.28,
+          0.38
+        ],
+        "metallic": 0.88,
+        "ior": 1.5,
+        "uv_tile_m": 0.5,
+        "normal_strength": 0.12
+      }
+    },
+    {
+      "id": "MAT_GLASS_LOWE",
+      "title": {
+        "fr": "Vitrage architectural Low-E",
+        "ar": "زجاج معماري منخفض الانبعاثية",
+        "en": "Low-E architectural glass"
+      },
+      "description": {
+        "fr": "Double vitrage de teinte verte neutre.",
+        "ar": "زجاج مزدوج بلون أخضر محايد.",
+        "en": "Double glazing with a neutral green tint."
+      },
+      "hex": "#DCEAE8",
+      "pbr": {
+        "base_color_hex": "#DCEAE8",
+        "roughness_range": [
+          0.01,
+          0.03
+        ],
+        "metallic": 0.0,
+        "ior": 1.52,
+        "transmission": 0.92
+      }
+    },
+    {
+      "id": "MAT_ZELLIGE_WATER",
+      "title": {
+        "fr": "Zellige et eau du bassin",
+        "ar": "زليج ومياه الحوض",
+        "en": "Zellige & pool water"
+      },
+      "description": {
+        "fr": "Zellige turquoise de Fès sous une lame d’eau.",
+        "ar": "زليج فيروزي من فاس تحت سطح الماء.",
+        "en": "Turquoise Fez zellige beneath the water surface."
+      },
+      "hex": "#1B6B73",
+      "pbr": {
+        "zellige_hex": "#1B6B73",
+        "water_ior": 1.333,
+        "water_roughness": 0.02,
+        "uv_tile_m": 0.5
+      }
+    },
+    {
+      "id": "MAT_TADELAKT_SAND",
+      "title": {
+        "fr": "Tadelakt sable",
+        "ar": "تادلاكت رملي",
+        "en": "Sand tadelakt"
+      },
+      "description": {
+        "fr": "Enduit à la chaux, lustré à la main.",
+        "ar": "طلاء جيري مصقول يدوياً.",
+        "en": "Hand-polished lime plaster."
+      },
+      "hex": "#E6DDD0",
+      "pbr": {
+        "base_color_hex": "#E6DDD0",
+        "roughness_range": [
+          0.26,
+          0.42
+        ],
+        "metallic": 0.0,
+        "ior": 1.5,
+        "uv_tile_m": 2.5,
+        "normal_strength": 0.22
+      }
+    },
+    {
+      "id": "MAT_BOUCLE_LINEN",
+      "title": {
+        "fr": "Lin bouclé",
+        "ar": "نسيج كتان بوكليه",
+        "en": "Bouclé linen"
+      },
+      "description": {
+        "fr": "Texture tissée douce, blanc chaud.",
+        "ar": "نسيج ناعم باللون الأبيض الدافئ.",
+        "en": "Soft woven texture in warm off-white."
+      },
+      "hex": "#EFEAE0",
+      "pbr": {
+        "base_color_hex": "#EFEAE0",
+        "roughness_range": [
+          0.82,
+          0.94
+        ],
+        "metallic": 0.0,
+        "ior": 1.45,
+        "sheen": 0.45,
+        "uv_tile_m": 0.4,
+        "normal_strength": 0.55
+      }
+    }
+  ],
+  "moodboard": {
+    "url": "/assets/moodboard/materiality.webp",
+    "width": 1600,
+    "height": 900,
+    "bytes": 243238
+  },
+  "engineering_references": {
+    "codes": [
+      "EN 1992-1-1 (Eurocode 2)",
+      "NF P 18-710",
+      "NF DTU 36.3"
+    ],
+    "source_note": {
+      "fr": "Références citées dans le dossier technique fourni.",
+      "ar": "المراجع الواردة في الملف الفني المقدم.",
+      "en": "References cited in the supplied engineering dossier."
+    },
+    "bfup_class": "BFUP C130/150 (T3* Strain-Hardening)"
+  },
+  "web3d": {
+    "glb_url": "/assets/web3d/Villa_Dentelle_Oblique.glb",
+    "three_url": "/assets/web3d/vendor/three/build/three.module.min.js",
+    "addons_url": "/assets/web3d/vendor/three/examples/jsm/",
+    "draco_decoder_path": "/assets/web3d/vendor/three/examples/jsm/libs/draco/gltf/",
+    "ktx2_transcoder_path": "/assets/web3d/vendor/three/examples/jsm/libs/basis/",
+    "lightmaps": {
+      "day": "/assets/web3d/lightmap_day.ktx2",
+      "night": "/assets/web3d/lightmap_night.ktx2",
+      "uv_set": 1
+    },
+    "axis": "right-handed Y-up, metres",
+    "cameras": [
+      {
+        "id": "CAM_01_HERO_GOLD",
+        "label": "Golden Hour Hero",
+        "source": "CAM_01_HERO_GOLD",
+        "position": [
+          -17.5,
+          1.65,
+          19.200001
+        ],
+        "target": [
+          2.064878,
+          1.650003,
+          1.441113
+        ],
+        "focal_mm": 28.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": 0.08500000089406967,
+        "lighting": "day",
+        "title": {
+          "fr": "La villa à l’heure dorée",
+          "ar": "الفيلا في الساعة الذهبية",
+          "en": "Golden hour hero"
+        },
+        "shift_x": 0
+      },
+      {
+        "id": "CAM_02_TWILIGHT_BLUE",
+        "label": "Blue Hour Twilight",
+        "source": "CAM_02_TWILIGHT_BLUE",
+        "position": [
+          14.2,
+          1.55,
+          18.799999
+        ],
+        "target": [
+          -2.550853,
+          1.550004,
+          1.948845
+        ],
+        "focal_mm": 32.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": 0.07000000029802322,
+        "lighting": "night",
+        "title": {
+          "fr": "Crépuscule bleu",
+          "ar": "ساعة الغروب الزرقاء",
+          "en": "Blue hour twilight"
+        },
+        "shift_x": 0
+      },
+      {
+        "id": "CAM_03_MACRO_DENTELLE",
+        "label": "Macro Lace & Y-Column Detail",
+        "source": "CAM_03_MACRO_DENTELLE_Editorial",
+        "position": [
+          0.286257,
+          6.62,
+          9.300153
+        ],
+        "target": [
+          0.453106,
+          6.62,
+          1.384687
+        ],
+        "focal_mm": 52.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": 0.014999999664723873,
+        "lighting": "day",
+        "title": {
+          "fr": "La dentelle BFUP",
+          "ar": "تفاصيل الخرسانة المخرّمة",
+          "en": "BFUP lace detail"
+        },
+        "shift_x": 0
+      },
+      {
+        "id": "CAM_04_AERIAL_PALMERAIE",
+        "label": "Aerial Palmeraie View",
+        "source": "CAM_04_AERIAL_PALMERAIE",
+        "position": [
+          -34.0,
+          26.5,
+          -32.0
+        ],
+        "target": [
+          -8.513266,
+          9.154873,
+          -6.513279
+        ],
+        "focal_mm": 35.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": -0.03999999910593033,
+        "lighting": "day",
+        "title": {
+          "fr": "Vue aérienne de la Palmeraie",
+          "ar": "إطلالة جوية على النخيل",
+          "en": "Aerial Palmeraie"
+        },
+        "shift_x": 0
+      },
+      {
+        "id": "CAM_05_OCULUS_SALON",
+        "label": "Double-Height Oculus Salon",
+        "source": "CAM_05_OCULUS_SALON_Editorial",
+        "position": [
+          -3.334198,
+          1.05,
+          -3.925
+        ],
+        "target": [
+          2.37625,
+          7.667653,
+          1.109336
+        ],
+        "focal_mm": 20.0,
+        "sensor_width_mm": 93.12771606445312,
+        "shift_y": 0.015612859278917313,
+        "lighting": "day",
+        "shift_x": 0.06688085943460464,
+        "title": {
+          "fr": "Salon sous l’oculus",
+          "ar": "الصالون أسفل الفتحة الدائرية",
+          "en": "Oculus salon"
+        }
+      },
+      {
+        "id": "CAM_06_MASTER_SUITE",
+        "label": "Oblique Master Suite",
+        "source": "CAM_06_MASTER_SUITE_Editorial",
+        "position": [
+          4.871425,
+          6.55,
+          -3.043657
+        ],
+        "target": [
+          10.853722,
+          6.55,
+          1.864905
+        ],
+        "focal_mm": 22.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": -0.15855753421783447,
+        "lighting": "day",
+        "title": {
+          "fr": "Suite parentale oblique",
+          "ar": "الجناح الرئيسي المائل",
+          "en": "Oblique master suite"
+        },
+        "shift_x": 0
+      },
+      {
+        "id": "CAM_07_WELLNESS_SPA",
+        "label": "Ground-Floor Wellness Spa",
+        "source": "CAM_07_WELLNESS_SPA_Editorial",
+        "position": [
+          -14.6,
+          1.85,
+          -6.28
+        ],
+        "target": [
+          -11.823568,
+          1.85,
+          3.493042
+        ],
+        "focal_mm": 24.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": -0.07999999821186066,
+        "lighting": "day",
+        "title": {
+          "fr": "Espace bien-être",
+          "ar": "فضاء الاسترخاء",
+          "en": "Wellness spa"
+        },
+        "shift_x": 0
+      },
+      {
+        "id": "CAM_08_NORTH_PORTAL",
+        "label": "North Arrival Portal",
+        "source": "CAM_08_NORTH_PORTAL_Editorial",
+        "position": [
+          0.0,
+          1.65,
+          -23.5
+        ],
+        "target": [
+          -0.0,
+          1.65,
+          -11.342596
+        ],
+        "focal_mm": 34.0,
+        "sensor_width_mm": 36.0,
+        "shift_y": 0.05999999865889549,
+        "lighting": "day",
+        "title": {
+          "fr": "Portail et arrivée nord",
+          "ar": "البوابة والمدخل الشمالي",
+          "en": "North arrival portal"
+        },
+        "shift_x": 0
+      }
+    ],
+    "hotspots": [
+      {
+        "id": "oculus",
+        "title": {
+          "fr": "Oculus circulaire",
+          "ar": "الفتحة الدائرية",
+          "en": "Circular oculus"
+        },
+        "anchor_gltf_y_up_m": [
+          0.0,
+          11.4,
+          -2.0
+        ],
+        "camera_preset": "CAM_05_OCULUS_SALON"
+      },
+      {
+        "id": "cantilever",
+        "title": {
+          "fr": "Porte-à-faux à 22,5°",
+          "ar": "الكتلة المائلة 22.5°",
+          "en": "22.5° oblique cantilever"
+        },
+        "anchor_gltf_y_up_m": [
+          12.195209829148984,
+          4.6,
+          -7.051421307219185
+        ],
+        "camera_preset": "CAM_04_AERIAL_PALMERAIE"
+      },
+      {
+        "id": "lace",
+        "title": {
+          "fr": "Façade Voronoï",
+          "ar": "واجهة فورونوي",
+          "en": "Voronoi façade"
+        },
+        "anchor_gltf_y_up_m": [
+          0.439,
+          6.65,
+          4.312
+        ],
+        "camera_preset": "CAM_03_MACRO_DENTELLE"
+      },
+      {
+        "id": "stair",
+        "title": {
+          "fr": "Escalier hélicoïdal",
+          "ar": "السلم الحلزوني",
+          "en": "Helical stair"
+        },
+        "anchor_gltf_y_up_m": [
+          1.7,
+          2.9,
+          -2.7
+        ],
+        "camera_preset": "CAM_05_OCULUS_SALON",
+        "stair_views": [
+          "STAIR_BELOW",
+          "STAIR_MEZZANINE"
+        ]
+      },
+      {
+        "id": "solar",
+        "title": {
+          "fr": "16 panneaux photovoltaïques",
+          "ar": "16 لوحاً شمسياً",
+          "en": "16 rooftop PV panels"
+        },
+        "anchor_gltf_y_up_m": [
+          -1.9593391737092598,
+          9.25,
+          -6.7302632064577885
+        ],
+        "camera_preset": "CAM_04_AERIAL_PALMERAIE"
+      },
+      {
+        "id": "firepit",
+        "title": {
+          "fr": "Foyer circulaire encaissé",
+          "ar": "الموقد الدائري الغائر",
+          "en": "Sunken fire pit"
+        },
+        "anchor_gltf_y_up_m": [
+          -10.0,
+          0.15,
+          12.8
+        ],
+        "camera_preset": "CAM_01_HERO_GOLD"
+      }
+    ],
+    "tour_hotspots": [
+      {
+        "id": "hs_01_arrival",
+        "order": 1,
+        "title_fr": "Parvis & Façade Dentelle",
+        "title_ar": "المدخل والواجهة المخرّمة",
+        "mood": "day",
+        "anchor_z_up_m": [
+          0.0,
+          12.0,
+          2.1
+        ],
+        "anchor_gltf_y_up_m": [
+          0.0,
+          2.1,
+          -12.0
+        ],
+        "camera_z_up_m": [
+          0.0,
+          23.5,
+          1.649999976158142
+        ],
+        "camera_gltf_y_up_m": [
+          0.0,
+          1.649999976158142,
+          -23.5
+        ],
+        "camera_direction_gltf_y_up": [
+          -1.1399865765455465e-14,
+          7.549790126404332e-08,
+          1.0
+        ],
+        "camera_preset": "CAM_08_NORTH_PORTAL",
+        "title": {
+          "fr": "Parvis & Façade Dentelle",
+          "ar": "المدخل والواجهة المخرّمة",
+          "en": "Arrival court & lace façade"
+        }
+      },
+      {
+        "id": "hs_02_dentelle_gallery",
+        "order": 2,
+        "title_fr": "Galeries & Jeux d'Ombres",
+        "title_ar": "أروقة الظل والضوء المائل",
+        "mood": "day",
+        "anchor_z_up_m": [
+          -6.248,
+          -6.433,
+          3.1
+        ],
+        "anchor_gltf_y_up_m": [
+          -6.248,
+          3.1,
+          6.433
+        ],
+        "camera_z_up_m": [
+          0.28625667095184326,
+          -9.300152778625488,
+          6.619999885559082
+        ],
+        "camera_gltf_y_up_m": [
+          0.28625667095184326,
+          6.619999885559082,
+          9.300152778625488
+        ],
+        "camera_direction_gltf_y_up": [
+          0.021074257791042328,
+          4.371138828673793e-08,
+          -0.9997779130935669
+        ],
+        "camera_preset": "CAM_03_MACRO_DENTELLE",
+        "title": {
+          "fr": "Galeries & Jeux d'Ombres",
+          "ar": "أروقة الظل والضوء المائل",
+          "en": "Galleries & shadow play"
+        }
+      },
+      {
+        "id": "hs_03_salon_pool",
+        "order": 3,
+        "title_fr": "Salon Ouvert & Bassin Miroir",
+        "title_ar": "الصالون المفتوح والمسبح العاكس",
+        "mood": "day_to_night_toggle",
+        "anchor_z_up_m": [
+          4.5,
+          -13.0,
+          0.55
+        ],
+        "anchor_gltf_y_up_m": [
+          4.5,
+          0.55,
+          13.0
+        ],
+        "camera_z_up_m": [
+          -3.334197759628296,
+          3.924999952316284,
+          1.0499999523162842
+        ],
+        "camera_gltf_y_up_m": [
+          -3.334197759628296,
+          1.0499999523162842,
+          -3.924999952316284
+        ],
+        "camera_direction_gltf_y_up": [
+          0.5661209225654602,
+          0.6560591459274292,
+          0.4990926682949066
+        ],
+        "camera_preset": "CAM_05_OCULUS_SALON",
+        "title": {
+          "fr": "Salon Ouvert & Bassin Miroir",
+          "ar": "الصالون المفتوح والمسبح العاكس",
+          "en": "Open salon & reflecting pool"
+        }
+      },
+      {
+        "id": "hs_04_master_suite",
+        "order": 4,
+        "title_fr": "Suite Parentale & Terrasse Atlas",
+        "title_ar": "الجناح الرئيسي وتراس الأطلس",
+        "mood": "night_2700k",
+        "anchor_z_up_m": [
+          8.5,
+          1.4,
+          5.5
+        ],
+        "anchor_gltf_y_up_m": [
+          8.5,
+          5.5,
+          -1.4
+        ],
+        "camera_z_up_m": [
+          4.871424674987793,
+          3.0436573028564453,
+          6.550000190734863
+        ],
+        "camera_gltf_y_up_m": [
+          4.871424674987793,
+          6.550000190734863,
+          -3.0436573028564453
+        ],
+        "camera_direction_gltf_y_up": [
+          0.7730726599693298,
+          4.371138828673793e-08,
+          0.6343175172805786
+        ],
+        "camera_preset": "CAM_06_MASTER_SUITE",
+        "title": {
+          "fr": "Suite Parentale & Terrasse Atlas",
+          "ar": "الجناح الرئيسي وتراس الأطلس",
+          "en": "Primary suite & Atlas terrace"
+        }
+      },
+      {
+        "id": "hs_05_aerial_estate",
+        "order": 5,
+        "title_fr": "Vue Aérienne & Domaine",
+        "title_ar": "الإطلالة البانورامية والملكية",
+        "mood": "night_2700k",
+        "anchor_z_up_m": [
+          0,
+          0,
+          5.0
+        ],
+        "anchor_gltf_y_up_m": [
+          0.0,
+          5.0,
+          0.0
+        ],
+        "camera_z_up_m": [
+          -34.0,
+          32.0,
+          26.5
+        ],
+        "camera_gltf_y_up_m": [
+          -34.0,
+          26.5,
+          -32.0
+        ],
+        "camera_direction_gltf_y_up": [
+          0.6371683478355408,
+          -0.43362823128700256,
+          0.6371680498123169
+        ],
+        "camera_preset": "CAM_04_AERIAL_PALMERAIE",
+        "title": {
+          "fr": "Vue Aérienne & Domaine",
+          "ar": "الإطلالة البانورامية والملكية",
+          "en": "Aerial estate view"
+        }
+      }
+    ],
+    "metrics": {
+      "triangles": 247397,
+      "draw_calls": 21,
+      "ktx2_images": 41,
+      "core_payload_mb": 52.116,
+      "glb_bytes": 34952336,
+      "ao_materials": 18
+    },
+    "runtime_files": [
+      "/assets/web3d/vendor/three/build/three.core.min.js",
+      "/assets/web3d/vendor/three/build/three.module.min.js",
+      "/assets/web3d/vendor/three/examples/jsm/controls/OrbitControls.js",
+      "/assets/web3d/vendor/three/examples/jsm/libs/basis/basis_transcoder.js",
+      "/assets/web3d/vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm",
+      "/assets/web3d/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm",
+      "/assets/web3d/vendor/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js",
+      "/assets/web3d/vendor/three/examples/jsm/libs/ktx-parse.module.js",
+      "/assets/web3d/vendor/three/examples/jsm/libs/zstddec.module.js",
+      "/assets/web3d/vendor/three/examples/jsm/loaders/DRACOLoader.js",
+      "/assets/web3d/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "/assets/web3d/vendor/three/examples/jsm/loaders/KTX2Loader.js",
+      "/assets/web3d/vendor/three/examples/jsm/math/Capsule.js",
+      "/assets/web3d/vendor/three/examples/jsm/math/ColorSpaces.js",
+      "/assets/web3d/vendor/three/examples/jsm/math/Octree.js",
+      "/assets/web3d/vendor/three/examples/jsm/math/SimplexNoise.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/GTAOPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/MaskPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/OutputPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/Pass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/SMAAPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/SSAOPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/CopyShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/GTAOShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/OutputShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/PoissonDenoiseShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/SMAAShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/shaders/SSAOShader.js",
+      "/assets/web3d/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "/assets/web3d/vendor/three/examples/jsm/utils/WorkerPool.js",
+      "/assets/web3d/vendor/three/LICENSE"
+    ],
+    "quality": "cinema",
+    "stair_views": [
+      {
+        "id": "STAIR_BELOW",
+        "title": {
+          "fr": "Escalier · depuis le salon",
+          "ar": "الدرج · من الصالون",
+          "en": "Stair · salon view"
+        },
+        "position": [
+          -3.55,
+          1.65,
+          -0.85
+        ],
+        "target": [
+          0.9,
+          2.9,
+          -2.5
+        ],
+        "focal_mm": 20,
+        "sensor_width_mm": 36,
+        "shift_x": 0,
+        "shift_y": 0.04,
+        "lighting": "day"
+      },
+      {
+        "id": "STAIR_MEZZANINE",
+        "title": {
+          "fr": "Escalier · mezzanine",
+          "ar": "الدرج · الطابق العلوي",
+          "en": "Stair · mezzanine view"
+        },
+        "position": [
+          -3.55,
+          6.65,
+          0.85
+        ],
+        "target": [
+          0.4,
+          2.8,
+          -2.3
+        ],
+        "focal_mm": 22,
+        "sensor_width_mm": 36,
+        "shift_x": 0,
+        "shift_y": 0,
+        "lighting": "day"
+      }
+    ],
+    "walk_collision_url": "/assets/web3d/walk_collision.json",
+    "walkthrough_url": "/explore.html"
+  },
+  "author_assets": {
+    "portrait_webp": "/assets/author/soultane_portrait.webp",
+    "portrait_jpg": "/assets/author/soultane_portrait.jpg",
+    "width": 800,
+    "height": 1067
+  }
+}

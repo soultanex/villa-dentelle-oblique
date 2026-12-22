@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#171510">
+ <title>Visite immersive · Villa Dentelle Oblique</title>
+ <script src="/js/preloader.js"></script>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/css/explore.css">
+ <link rel="stylesheet" href="/css/preloader.css">
+ <script type="importmap">{"imports":{"three":"/assets/web3d/vendor/three/build/three.module.min.js","three/addons/":"/assets/web3d/vendor/three/examples/jsm/"}}</script>
+ <script type="module" src="/js/explore.js"></script>
+</head>
+<body>
+ <div class="villa-preloader" data-testid="preloader">
+  <div class="villa-preloader__content">
+   <p class="villa-preloader__title" lang="fr">VILLA DENTELLE OBLIQUE <span>— PALMERAIE, MARRAKECH</span></p>
+   <div class="villa-preloader__track" role="progressbar" aria-label="Villa Dentelle Oblique" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="villa-preloader__fill"></span></div>
+   <div class="villa-preloader__meta"><span class="villa-preloader__status" role="status"><span lang="fr">Préparation du dossier…</span><span lang="en">Preparing the dossier…</span><span lang="ar">تهيئة الملف…</span></span><span class="villa-preloader__percent" dir="ltr" aria-hidden="true">0%</span></div>
+  </div>
+ </div>
+ <main data-testid="explore-stage">
+  <output aria-live="polite">Chargement de la villa…</output>
+  <noscript>Activez JavaScript pour explorer le projet.</noscript>
+ </main>
+ <div class="hud">
+  <div class="top">
+   <a class="back panel" href="/"><span aria-hidden="true">←</span><span data-copy="back"></span></a>
+   <div class="modes panel">
+    <button data-mode="ghost" data-copy="ghost" aria-pressed="true" disabled></button>
+    <button data-mode="walk" data-copy="walk" aria-pressed="false" disabled></button>
+   </div>
+   <div class="tools panel">
+    <div dir="ltr">
+     <button data-lang="fr" aria-label="Français" lang="fr">FR</button>
+     <button data-lang="ar" aria-label="العربية" lang="ar">AR</button>
+     <button data-lang="en" aria-label="English" lang="en">EN</button>
+    </div>
+    <button id="expand" data-label="expand"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+   </div>
+  </div>
+  <div class="bottom">
+   <div class="light panel">
+    <button data-lighting="day" aria-pressed="true" disabled><span aria-hidden="true">☼</span> <span data-copy="day"></span></button>
+    <button data-lighting="night" aria-pressed="false" disabled><span aria-hidden="true">☾</span> <span data-copy="night"></span></button>
+   </div>
+   <div class="spawns panel" role="group" data-label="places" hidden></div>
+   <details class="guide panel">
+    <summary data-copy="guide"></summary>
+    <div>
+     <p data-copy="travel"></p>
+     <p data-copy="view"></p>
+     <p data-copy="touch"></p>
+     <label><input id="bob" type="checkbox"><span data-copy="bob"></span></label>
+     <button id="lock" data-copy="lock" disabled></button>
+    </div>
+   </details>
+  </div>
+  <div class="touch" dir="ltr" hidden>
+   <div class="stick" id="move" data-label="move" role="group"><i></i></div>
+   <div class="lift panel">
+    <button data-key="KeyE" data-label="up">↑</button>
+    <button data-key="KeyQ" data-label="down">↓</button>
+   </div>
+   <div class="stick" id="turn" data-label="turn" role="group"><i></i></div>
+  </div>
+ </div>
+</body>
+</html>
