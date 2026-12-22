@@ -70,14 +70,18 @@ async function data(url){
  return response.json()
 }
 try{
- const [{web3d},collision]=await Promise.all([data('/api/project'),data('/assets/web3d/walk_collision.json')])
+ const project=await data('/api/project')
+ const {web3d}=project.web3d?.blueprint_revision ? project : await data('/data/project_data.json?revision=R04')
+ const collisionUrl=new URL(web3d.walk_collision_url||'/assets/web3d/walk_collision.json',location.href)
+ if(web3d.blueprint_revision)collisionUrl.searchParams.set('revision',web3d.blueprint_revision)
+ const collision=await data(collisionUrl)
  spawns=collision.spawns
  state.collision={walkable:collision.walkable.length/9,solid:collision.solid.length/9}
  const player=createWalker(collision)
- await init(web3d,stage,state,t,fail,cinema=>navigation(cinema,player))
+ await init(web3d,stage,state,t,fail,cinema=>navigation(cinema,player,web3d.blueprint_revision==='R04'))
 }catch(error){fail(error)}
 
-function navigation({canvas,camera,reduced},player){
+function navigation({canvas,camera,reduced},player,blueprint=false){
  const held=new Set(),moveStick=new T.Vector2(),lookStick=new T.Vector2()
  const velocity=new T.Vector3(),target=new T.Vector3(),motion=new T.Vector3()
  const {feet}=player
@@ -113,8 +117,8 @@ function navigation({canvas,camera,reduced},player){
   eyeY=feet.y+EYE
   camera.position.copy(feet).y=eyeY
   // Look across the void toward the stair axis at (0, -2) from the mezzanine.
-  yaw=spawn.id==='mezzanine'?Math.atan2(x,z+2):spawn.id==='pool'?0:(spawn.yaw??0)
-  pitch=spawn.id==='mezzanine'?-.19:spawn.id==='stair'?.22:spawn.id==='roof'?-.3:0
+  yaw=blueprint?(spawn.yaw??Math.atan2(x,z)):spawn.id==='mezzanine'?Math.atan2(x,z+2):spawn.id==='pool'?0:(spawn.yaw??0)
+  pitch=blueprint?(spawn.pitch??(spawn.id==='mezzanine'?-.19:0)):spawn.id==='mezzanine'?-.19:spawn.id==='stair'?.22:spawn.id==='roof'?-.3:0
   roll=footPhase=0
   selectSpawn(spawn.id)
   orient()

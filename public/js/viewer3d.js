@@ -68,7 +68,40 @@ function fitSun(sun,model,resolution){
  shadow.camera.updateProjectionMatrix()
 }
 
+// Surveyed R04 meshes have shared PBR colours, without UVs or baked illumination.
+function prepareBlueprint(model,state){
+ const materials=new Map()
+ let triangles=0
+ model.traverse(mesh=>{
+  if(!mesh.isMesh)return
+  const source=Array.isArray(mesh.material)?mesh.material:[mesh.material]
+  const mapped=source.map(original=>{
+   if(materials.has(original))return materials.get(original)
+   const name=original.name.toLowerCase(),glass=name==='glass',water=name==='water'
+   const material=new T.MeshPhysicalMaterial({
+    name:original.name,color:original.color,side:glass||water?T.DoubleSide:T.FrontSide,
+    roughness:glass?.12:water?.16:name==='white'?.72:name==='stone'?.82:name==='wood'?.57:name==='sand'?.94:.45,
+    metalness:['bronze','steel'].includes(name)?.7:name==='pv'?.35:0,
+    transparent:glass||water,opacity:glass?.2:water?.72:1,depthWrite:!glass,
+    envMapIntensity:glass||water?1.15:.65,clearcoat:glass||water?1:0,clearcoatRoughness:.12
+   })
+   materials.set(original,material)
+   return material
+  })
+  mesh.material=Array.isArray(mesh.material)?mapped:mapped[0]
+  const opaque=mapped.every(m=>!m.transparent)
+  mesh.castShadow=opaque
+  mesh.receiveShadow=true
+  if(opaque){mesh.layers.enable(1);mesh.layers.enable(2)}
+  triangles+=(mesh.geometry.index?.count||mesh.geometry.attributes.position.count)/3
+ })
+ state.triangles=triangles
+ state.materials=materials.size
+ return ()=>{}
+}
+
 async function createCinema(w,stage,state,fail){
+ const blueprint=w.blueprint_revision==='R04'
  const buttons=s=>[...document.querySelectorAll(s)]
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -81,6 +114,7 @@ async function createCinema(w,stage,state,fail){
  const constrained=matchMedia('(pointer:coarse)').matches||navigator.hardwareConcurrency<=4
  const shadowSize=Math.min(4096,renderer.capabilities.maxTextureSize)
  const pmremSize=constrained?128:256
+ state.blueprintRevision=w.blueprint_revision||null
  state.effects={hdr,sky:'Rayleigh/Mie',ridge:'Atlas',terrain:600,reflection:'planar + Schlick',pmremSize:hdr?pmremSize:0,shadow:'PCFSoftShadowMap',shadowSize,
   toneMapping:'ACESFilmic',fire:'GLSL volume + embers',lightmaps:'UV1 linear crossfade'}
  renderer.info.autoReset=false
@@ -98,10 +132,13 @@ async function createCinema(w,stage,state,fail){
  const sky=new T.HemisphereLight(0xfff8ed,0x95867b,1),sun=new T.DirectionalLight(0xffdfa9,1)
  const rim=new T.DirectionalLight(0xc6ddff,.24)
  // Broad warm pools behind the south glazing, plus reflected light in the stair void.
- const interior=[
+ const interior=(blueprint?[
+  [-7,3,5,9,36],[3,3,4,10,40],[12,3,3,7,32],
+  [-4,6.6,0,7,30],[5,6.6,-1,7,30]
+ ]:[
   [-10.6,3.4,4.95,0,27],[-.8,3.3,4.8,0,34],[9.7,3.3,4.9,0,28],
   [-.6,3.1,-2.15,5.6,13],[3.1,6.85,2.1,0,23],[-7.15,6.8,1.9,0,22]
- ].map(([x,y,z,day,night])=>{
+ ]).map(([x,y,z,day,night])=>{
   const lamp=new T.PointLight(0xffb66c,day,7.7,2)
   lamp.position.set(x,y,z)
   scene.add(lamp)
@@ -117,17 +154,19 @@ async function createCinema(w,stage,state,fail){
  const download=event=>{
   if(event.lengthComputable&&event.total>0)progress?.report('download',event.loaded/event.total)
  }
- const modelPromise=loader.loadAsync(w.glb_url,download).then(model=>{
+ const modelUrl=new URL(w.glb_url,location.href)
+ if(blueprint)modelUrl.searchParams.set('revision',w.blueprint_revision)
+ const modelPromise=loader.loadAsync(modelUrl.href,download).then(model=>{
   progress?.report('download')
   return model
  })
- const [model,day,night]=await Promise.all([modelPromise,ktx.loadAsync(w.lightmaps.day),ktx.loadAsync(w.lightmaps.night)])
+ const [model,day,night]=await Promise.all([modelPromise,...(blueprint?[]:[ktx.loadAsync(w.lightmaps.day),ktx.loadAsync(w.lightmaps.night)])])
  progress?.report('parse')
  draco.dispose()
  ktx.dispose()
  scene.add(model.scene)
  const anisotropy=Math.min(constrained?4:8,renderer.capabilities.getMaxAnisotropy())
- for(const tex of [day,night]){
+ for(const tex of [day,night].filter(Boolean)){
   tex.channel=1
   tex.flipY=false
   tex.colorSpace=T.LinearSRGBColorSpace
@@ -135,9 +174,10 @@ async function createCinema(w,stage,state,fail){
  }
  const clock={value:0}
  const atmosphere=makeSky(renderer,scene,sun.position.clone().normalize(),hdr?pmremSize:0)
- const mirror=makePoolMirror(renderer,scene,camera,constrained,hdr)
- const surfaces=dressModel(model.scene,day,night,clock,anisotropy,state,mirror)
- const fire=makeFire(scene,clock,renderer,constrained)
+ const mirror=blueprint?{update(){}}:makePoolMirror(renderer,scene,camera,constrained,hdr)
+ const surfaces=blueprint?prepareBlueprint(model.scene,state):dressModel(model.scene,day,night,clock,anisotropy,state,mirror)
+ const fire=blueprint?()=>{}:makeFire(scene,clock,renderer,constrained)
+ if(blueprint)Object.assign(state.effects,{reflection:'PBR environment',fire:'none',lightmaps:'none'})
  scene.traverse(obj=>{
   if(obj.isLight||obj===sun.target||obj.material?.name==='Palmeraie atmosphere'||obj.material?.name==='Palmeraie ochre and gravel')obj.layers.enable(2)
  })
@@ -157,10 +197,10 @@ async function createCinema(w,stage,state,fail){
   surfaces(mix)
   sky.color.lerpColors(...zenith,mix)
   sun.color.lerpColors(...key,mix)
-  sky.intensity=lerp(.71,.25,mix)
+  sky.intensity=lerp(blueprint?1.15:.71,blueprint?.38:.25,mix)
   sun.intensity=lerp(1.82,.24,mix)
   rim.intensity=lerp(.26,.14,mix)
-  scene.environmentIntensity=lerp(.68,.88,mix)
+  scene.environmentIntensity=lerp(blueprint?.95:.68,.88,mix)
   renderer.toneMappingExposure=lerp(.91,1.09,mix)
   for(const {lamp,day,night} of interior){
    lamp.color.set(0xffe0b9).lerp(warmLamp,mix)
@@ -301,9 +341,9 @@ function orbitDriver({canvas,camera,reduced,model,light},w,stage,state,t){
  }
  function overview(){
   // Frame the south façade and pool rather than the site's entire bounding sphere.
-  const target=new T.Vector3(.45,3.75,1.6)
+  const target=w.blueprint_revision==='R04'?new T.Vector3(0,3.6,0):new T.Vector3(.45,3.75,1.6)
   const tangent=Math.max(.585,camera.aspect*.261)
-  const distance=37.8*Math.max(1,.79/camera.aspect)
+  const distance=(w.blueprint_revision==='R04'?49:37.8)*Math.max(1,.79/camera.aspect)
   return {position:new T.Vector3(-.63,.245,1).normalize().multiplyScalar(distance).add(target),
    target,lens:[tangent,0,0]}
  }
@@ -353,7 +393,7 @@ function orbitDriver({canvas,camera,reduced,model,light},w,stage,state,t){
   const stairView=stairViews.find(c=>c.id===id)
   const p=stairView||w.cameras.find(c=>c.id===id)
   const pose=p?{position:new T.Vector3(...p.position),target:new T.Vector3(...p.target),lens:[p.sensor_width_mm/(2*p.focal_mm),p.shift_x,p.shift_y]}:overview()
-  if(stairView){
+  if(stairView&&w.blueprint_revision!=='R04'){
    // Keep the entire turn in the wide stage. The last riser sits at z ≈ −4.1 m.
    const above=id==='STAIR_MEZZANINE'
    pose.target.set(above?-.16:.62,above?4.31:2.8,above?-3.67:-2.33)

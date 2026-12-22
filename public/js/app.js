@@ -13,7 +13,9 @@ async function json(url,options){
  if(!r.ok) throw Error(r.status)
  return r.json()
 }
-const d=await json('/api/project').catch(()=>{main.textContent=t(error)})
+// A long-running server can still hold the pre-correction camera and collision data.
+const d=await json('/api/project').then(project=>project.web3d?.blueprint_revision
+ ? project : json('/data/project_data.json?revision=R04')).catch(()=>{main.textContent=t(error)})
 if(d) build(d)
 else {
  window.villaPreloader?.fail()
@@ -28,7 +30,7 @@ function build({project,kpis:k,chapters,web3d:w,blueprints,modules,comparisons,r
  const cards=(list,type)=>list.map((v,n)=>`<button class="card reveal" data-testid="${type}-card">
    <span class="visual">${image(v.thumb||v,v.description||v.title)}</span>
    <strong><small dir="ltr">${v.page?v.id:num(v.thumb?renders.indexOf(v)+1:n+1)}</small>${i(v.title)}<b aria-hidden="true">↗</b></strong>
-   ${v.specs?`<span class="measure">${i(v.specs[0].label)} <bdi dir="ltr">${v.specs[0].value}</bdi></span>`:''}</button>`).join('')
+   ${v.specs?.length?`<span class="measure">${i(v.specs[0].label)} <bdi dir="ltr">${v.specs[0].value}</bdi></span>`:''}</button>`).join('')
  const decisions={approved:tr('Approuver le prototype','Approve prototype','اعتماد النموذج'),revision_requested:tr('Demander un ajustement','Request a revision','طلب تعديل')}
  const statuses={approved:tr('Approuvé','Approved','تم الاعتماد'),revision_requested:tr('Révision demandée','Revision requested','طُلب تعديل')}
  const toggle=tr('Manipuler la maquette','Interact with model','تحريك النموذج')
@@ -42,10 +44,10 @@ function build({project,kpis:k,chapters,web3d:w,blueprints,modules,comparisons,r
  <button id="menu" aria-expanded="false" aria-controls="contents">☰</button>`
  main.innerHTML=`<section id="hero" aria-labelledby="villa">
  <div class="cover">${image(renders[0].full,renders[0].description,true)}</div>
- <article><small>${i(project.location)}</small><h1 id="villa"><bdi dir="ltr" lang="fr">Villa Dentelle<br><em>Oblique</em></bdi></h1>
+ <article><small>${i(project.location)} · ${l('Image de concept','Concept image','صورة تصورية')}</small><h1 id="villa"><bdi dir="ltr" lang="fr">Villa Dentelle<br><em>Oblique</em></bdi></h1>
  <div class="actions"><a href="#web3d">${l('Explorer en 3D','Explore in 3D','استكشف المجسّم')}  ↗</a><a href="#genesis">${l('Voir les plans 2D','View 2D plans','عرض المخططات')}  ↓</a>${exploreLink()}</div></article>
- <footer><bdi id="area" dir="ltr"></bdi><bdi dir="ltr">CAD ${k.metric_scale}</bdi><bdi dir="ltr">Web3D ${k.web3d_payload_mb} MB</bdi><bdi dir="ltr">QA ${k.visual_qa_passed}/${k.visual_qa_total}</bdi></footer></section>
- ${heading(1,l('Faites glisser le curseur pour passer du dessin au rendu. Chaque paire montre le même sujet sous deux angles différents.','Drag the divider from drawing to rendering. Each pair shows the same subject from different viewpoints.','اسحب الفاصل للمقارنة بين الرسم والمشهد. يعرض كل زوج العنصر نفسه من زاويتين مختلفتين.'))}
+ <footer><bdi id="area" dir="ltr"></bdi><bdi dir="ltr">CAD ${k.metric_scale}</bdi><bdi dir="ltr">Web3D ${k.web3d_payload_mb} MB</bdi><bdi dir="ltr">${w.blueprint_revision||""}</bdi></footer></section>
+ ${heading(1,l('Faites glisser le curseur pour comparer les plans aux premières images de concept. Pour les cotes, consultez les plans originaux.','Drag the divider to compare the drawings with earlier concept images. Use the original drawings for dimensions.','اسحب الفاصل لمقارنة المخططات بالصور التصورية السابقة. اعتمد المخططات الأصلية عند التحقق من الأبعاد.'))}
  <div class="row">${comparisons.map(c=>`<button data-testid="comparison-pair">${i(c.title)}</button>`).join('')}</div>
  <div id="compare" class="reveal"><img alt=""><img alt=""><div id="line"></div><input data-testid="comparison-range" type="range" min="0" max="100" value="50"></div>
  <div class="labels"></div>
@@ -60,11 +62,11 @@ function build({project,kpis:k,chapters,web3d:w,blueprints,modules,comparisons,r
  ${metric(tr('Rayon de l’oculus','Oculus radius','نصف قطر الفتحة'),k.oculus_radius_m+' m')}
  ${metric(tr('Colonnes en Y','Y-columns','أعمدة متفرّعة'),k.y_columns)}
  ${metric(tr('Panneaux Voronoï','Voronoi panels','ألواح فورونوي'),k.voronoi_panels)}
- ${metric(tr('Contremarches','Stair risers','قوائم الدرج'),k.stair_risers)}
+ ${metric(tr('Contremarches','Stair risers','قوائم الدرج'),k.stair_risers_by_flight?.join(' + ')||k.stair_risers)}
  ${metric(tr('Panneaux solaires','Solar panels','ألواح شمسية'),k.pv_panels)}
  </dl>
  <div class="grid">${cards(modules,'module')}</div><p class="notes">${i(refs.source_note)} <bdi dir="ltr">${refs.codes.join(' · ')}</bdi></p></section>
- ${heading(3,l('Faites pivoter la villa, zoomez ou choisissez une vue. Les repères numérotés ouvrent les détails architecturaux.','Orbit the villa, zoom in or choose a camera. Numbered markers take you to architectural details.','أدر المجسّم وقرّب الصورة أو اختر زاوية للرؤية. تنقلك العلامات المرقّمة إلى التفاصيل المعمارية.'))}
+ ${heading(3,l('Maquette R04 pour examen. L’entrée reste libre en D5 selon le plan A02. Le poteau indiqué au tableau de structure est absent de la maquette. Ce point reste à valider.','R04 review model. The entrance at D5 follows drawing A02. The column listed there in the structural schedule is omitted pending review.','نموذج R04 للمراجعة. تُرك المدخل عند D5 مفتوحًا وفق اللوحة A02. لم يُدرج العمود الوارد في الجدول الإنشائي بانتظار حسم التعارض.'))}
  <div class="row lighting"><button data-lighting="day" aria-pressed="true">☼ ${l('Jour','Day','نهار')}</button><button data-lighting="night" aria-pressed="false">☾ ${l('Nuit','Night','ليل')}</button>
  <button id="overview" aria-pressed="true">${l('Vue d’ensemble','Overview','نظرة عامة')}</button>${exploreLink()}</div>
  <div id="stage" data-testid="viewer-stage"><output>${l('Chargement de la maquette…','Loading model…','جارٍ تحميل المجسّم…')}</output>
@@ -79,7 +81,7 @@ function build({project,kpis:k,chapters,web3d:w,blueprints,modules,comparisons,r
  <h3>${l('Points de vue','Camera views','زوايا الرؤية')}</h3><div class="cameras">${w.cameras.map((v,n)=>`<button data-camera="${v.id}" aria-pressed="false"><small>${num(n+1)}</small> ${i(v.title)}</button>`).join('')}</div>
  <h3>${l('Détails architecturaux','Architectural details','تفاصيل معمارية')}</h3><div class="row">${w.hotspots.map((v,n)=>`<button data-hotspot="${v.id}" aria-pressed="false">${num(n+1)} · ${i(v.title)}</button>`).join('')}</div>
  <details><summary>${l('Parcours guidé','Guided tour','جولة إرشادية')}</summary><div class="row">${w.tour_hotspots.map(v=>`<button data-tour="${v.id}" aria-pressed="false">${v.order} · ${i(v.title)}</button>`).join('')}</div></details></section>
- ${heading(4,l('De l’arrivée au nord au salon sous l’oculus, huit regards sur la villa.','From the north entrance to the salon beneath the oculus, eight views of the villa.','ثمانية مشاهد للفيلا، من المدخل الشمالي إلى الصالون تحت الفتحة الدائرية.'))}<div class="row"><button data-filter="all">${l('Tout','All','الكل')}</button><button data-filter="exterior">${l('Extérieur','Exterior','الخارج')}</button><button data-filter="interior">${l('Intérieur','Interior','الداخل')}</button></div><div id="photos"></div></section>
+ ${heading(4,l('Images de concept antérieures. La maquette mesurée R04 présente la géométrie issue des plans.','Earlier concept images. The measured R04 model shows the geometry derived from the drawings.','صور تصورية سابقة. يعرض نموذج R04 المقاس الأبعاد الهندسية المستمدة من المخططات.'))}<div class="row"><button data-filter="all">${l('Tout','All','الكل')}</button><button data-filter="exterior">${l('Extérieur','Exterior','الخارج')}</button><button data-filter="interior">${l('Intérieur','Interior','الداخل')}</button></div><div id="photos"></div></section>
  ${heading(5,l('Le travertin de l’Atlas et le tadelakt sable répondent au turquoise du zellige de Fès.','Atlas travertine and sand tadelakt sit alongside turquoise zellige from Fez.','يجاور ترافرتين الأطلس والتادلاكت الرملي زليج فاس الفيروزي.'))}
  <div class="grid palette"><figure class="reveal">${image(moodboard,tr('Planche des matières de la villa','Villa material board','لوحة مواد الفيلا'))}</figure><div>${materials.map(v=>`<div class="chip"><b style="background:${v.hex}"></b><div>${i(v.title)}<p>${i(v.description)}</p>
  <div class="pbr">${v.pbr.roughness_range?l('Rugosité','Roughness','الخشونة'):l('Rugosité de l’eau','Water roughness','خشونة الماء')} <bdi dir="ltr">${v.pbr.roughness_range?.join('–')??v.pbr.water_roughness}</bdi></div></div><code dir="ltr">${v.hex}</code></div>`).join('')}</div></div></section>
