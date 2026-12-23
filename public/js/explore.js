@@ -71,14 +71,14 @@ async function data(url){
 }
 try{
  const project=await data('/api/project')
- const {web3d}=project.web3d?.blueprint_revision ? project : await data('/data/project_data.json?revision=R04')
+ const {web3d}=project.web3d?.blueprint_revision==='R07' ? project : await data('/data/project_data.json?revision=R07')
  const collisionUrl=new URL(web3d.walk_collision_url||'/assets/web3d/walk_collision.json',location.href)
  if(web3d.blueprint_revision)collisionUrl.searchParams.set('revision',web3d.blueprint_revision)
  const collision=await data(collisionUrl)
  spawns=collision.spawns
  state.collision={walkable:collision.walkable.length/9,solid:collision.solid.length/9}
  const player=createWalker(collision)
- await init(web3d,stage,state,t,fail,cinema=>navigation(cinema,player,web3d.blueprint_revision==='R04'))
+ await init(web3d,stage,state,t,fail,cinema=>navigation(cinema,player,Boolean(web3d.blueprint_revision)||web3d.quality==='blueprint'))
 }catch(error){fail(error)}
 
 function navigation({canvas,camera,reduced},player,blueprint=false){

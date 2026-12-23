@@ -68,7 +68,7 @@ function fitSun(sun,model,resolution){
  shadow.camera.updateProjectionMatrix()
 }
 
-// Surveyed R04 meshes have shared PBR colours, without UVs or baked illumination.
+// Surveyed blueprint meshes (R04–R07) have shared PBR colours, without UVs or baked illumination.
 function prepareBlueprint(model,state){
  const materials=new Map()
  let triangles=0
@@ -77,9 +77,9 @@ function prepareBlueprint(model,state){
   const source=Array.isArray(mesh.material)?mesh.material:[mesh.material]
   const mapped=source.map(original=>{
    if(materials.has(original))return materials.get(original)
-   const name=original.name.toLowerCase(),glass=name==='glass',water=name==='water'
+   const name=original.name.toLowerCase(),glass=name==='glass',water=name==='water',foliage=name.includes('leaves')
    const material=new T.MeshPhysicalMaterial({
-    name:original.name,color:original.color,side:glass||water?T.DoubleSide:T.FrontSide,
+    name:original.name,color:original.color,side:glass||water||foliage?T.DoubleSide:T.FrontSide,
     roughness:glass?.12:water?.16:name==='white'?.72:name==='stone'?.82:name==='wood'?.57:name==='sand'?.94:.45,
     metalness:['bronze','steel'].includes(name)?.7:name==='pv'?.35:0,
     transparent:glass||water,opacity:glass?.2:water?.72:1,depthWrite:!glass,
@@ -101,7 +101,7 @@ function prepareBlueprint(model,state){
 }
 
 async function createCinema(w,stage,state,fail){
- const blueprint=w.blueprint_revision==='R04'
+ const blueprint=Boolean(w.blueprint_revision)||w.quality==='blueprint'
  const buttons=s=>[...document.querySelectorAll(s)]
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -133,8 +133,8 @@ async function createCinema(w,stage,state,fail){
  const rim=new T.DirectionalLight(0xc6ddff,.24)
  // Broad warm pools behind the south glazing, plus reflected light in the stair void.
  const interior=(blueprint?[
-  [-7,3,5,9,36],[3,3,4,10,40],[12,3,3,7,32],
-  [-4,6.6,0,7,30],[5,6.6,-1,7,30]
+  [-7,3,5,9,36],[3,3,4,10,40],[9.2,3.1,4.2,8,30],[14.8,3,3.2,7,28],
+  [-4,6.6,0,7,30],[5,6.6,-1,7,30],[-12.8,6.8,3.2,6,26]
  ]:[
   [-10.6,3.4,4.95,0,27],[-.8,3.3,4.8,0,34],[9.7,3.3,4.9,0,28],
   [-.6,3.1,-2.15,5.6,13],[3.1,6.85,2.1,0,23],[-7.15,6.8,1.9,0,22]
@@ -341,9 +341,10 @@ function orbitDriver({canvas,camera,reduced,model,light},w,stage,state,t){
  }
  function overview(){
   // Frame the south façade and pool rather than the site's entire bounding sphere.
-  const target=w.blueprint_revision==='R04'?new T.Vector3(0,3.6,0):new T.Vector3(.45,3.75,1.6)
+  const blueprint=Boolean(w.blueprint_revision)||w.quality==='blueprint'
+  const target=blueprint?new T.Vector3(0,3.6,0):new T.Vector3(.45,3.75,1.6)
   const tangent=Math.max(.585,camera.aspect*.261)
-  const distance=(w.blueprint_revision==='R04'?49:37.8)*Math.max(1,.79/camera.aspect)
+  const distance=(blueprint?49:37.8)*Math.max(1,.79/camera.aspect)
   return {position:new T.Vector3(-.63,.245,1).normalize().multiplyScalar(distance).add(target),
    target,lens:[tangent,0,0]}
  }
@@ -393,7 +394,7 @@ function orbitDriver({canvas,camera,reduced,model,light},w,stage,state,t){
   const stairView=stairViews.find(c=>c.id===id)
   const p=stairView||w.cameras.find(c=>c.id===id)
   const pose=p?{position:new T.Vector3(...p.position),target:new T.Vector3(...p.target),lens:[p.sensor_width_mm/(2*p.focal_mm),p.shift_x,p.shift_y]}:overview()
-  if(stairView&&w.blueprint_revision!=='R04'){
+  if(stairView&&!(Boolean(w.blueprint_revision)||w.quality==='blueprint')){
    // Keep the entire turn in the wide stage. The last riser sits at z ≈ −4.1 m.
    const above=id==='STAIR_MEZZANINE'
    pose.target.set(above?-.16:.62,above?4.31:2.8,above?-3.67:-2.33)

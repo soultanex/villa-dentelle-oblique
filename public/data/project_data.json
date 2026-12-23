@@ -21,8 +21,8 @@
     "panel_joint_mm": 20,
     "stair_risers": 47,
     "pv_panels": 16,
-    "triangles": 175450,
-    "glb_bytes": 9780456,
+    "triangles": 189970,
+    "glb_bytes": 3684736,
     "stair_risers_by_flight": [
       24,
       23
@@ -31,7 +31,9 @@
     "firepit_radius_m": 3,
     "firepit_floor_m": -0.45,
     "cantilever_m": 4.2,
-    "web3d_payload_mb": 9.78
+    "web3d_payload_mb": 3.685,
+    "orthogonal_columns": 32,
+    "open_footing_conflicts": 4
   },
   "chapters": [
     {
@@ -467,7 +469,7 @@
       "dimensions_m": [
         1.6,
         0.11,
-        3.5
+        3.2
       ],
       "engineering_codes": [],
       "specs": [
@@ -477,7 +479,7 @@
             "ar": "العرض × العمق × الارتفاع",
             "en": "Width × depth × height"
           },
-          "value": "1.60 × 0.11 × 3.50 m"
+          "value": "1.60 × 0.11 × 3.20 m"
         }
       ],
       "url": "/assets/modules/portal.webp",
@@ -968,16 +970,16 @@
       {
         "id": "CAM_01_HERO_GOLD",
         "label": "Golden Hour Hero",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          -32,
-          14,
-          32
+          -32.0,
+          14.0,
+          32.0
         ],
         "target": [
-          0,
-          4,
-          1
+          0.0,
+          4.2,
+          1.2
         ],
         "focal_mm": 28,
         "sensor_width_mm": 36,
@@ -993,16 +995,16 @@
       {
         "id": "CAM_02_TWILIGHT_BLUE",
         "label": "Blue Hour Twilight",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          30,
-          11,
-          29
+          30.0,
+          11.0,
+          29.0
         ],
         "target": [
-          0,
-          4,
-          1
+          0.0,
+          4.2,
+          1.2
         ],
         "focal_mm": 28,
         "sensor_width_mm": 36,
@@ -1018,16 +1020,16 @@
       {
         "id": "CAM_03_MACRO_DENTELLE",
         "label": "Macro Lace & Y-Column Detail",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          0.355487,
-          6.5,
-          13.923851
+          0.432024,
+          6.45,
+          14.108627
         ],
         "target": [
-          -2.074553,
+          -2.001843,
           6.4,
-          8.057216
+          8.232753
         ],
         "focal_mm": 40,
         "sensor_width_mm": 36,
@@ -1043,16 +1045,16 @@
       {
         "id": "CAM_04_AERIAL_PALMERAIE",
         "label": "Aerial Palmeraie View",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          -39,
-          33,
-          36
+          -39.0,
+          33.0,
+          36.0
         ],
         "target": [
-          0,
-          3,
-          0
+          0.0,
+          3.2,
+          -0.0
         ],
         "focal_mm": 30,
         "sensor_width_mm": 36,
@@ -1068,16 +1070,16 @@
       {
         "id": "CAM_05_OCULUS_SALON",
         "label": "Double-Height Oculus Salon",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          -3.4,
-          2.2,
-          3.6
+          1.8,
+          2.05,
+          3.7
         ],
         "target": [
-          0,
-          6.2,
-          0
+          -0.2,
+          6.4,
+          -0.2
         ],
         "focal_mm": 19,
         "sensor_width_mm": 36,
@@ -1093,16 +1095,16 @@
       {
         "id": "CAM_06_MASTER_SUITE",
         "label": "Oblique Master Suite",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          -10.891367,
-          6.2,
-          6.892615
+          -11.326013,
+          6.1,
+          3.230159
         ],
         "target": [
-          -14.074671,
-          5.3,
-          6.262877
+          -15.1768,
+          5.2,
+          3.602104
         ],
         "focal_mm": 20,
         "sensor_width_mm": 36,
@@ -1118,16 +1120,16 @@
       {
         "id": "CAM_07_WELLNESS_SPA",
         "label": "Ground-Floor Wellness Spa",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          16.5,
-          2.2,
-          5.3
+          16.55,
+          2.15,
+          4.35
         ],
         "target": [
-          14.2,
-          1.4,
-          2
+          14.15,
+          1.15,
+          1.95
         ],
         "focal_mm": 22,
         "sensor_width_mm": 36,
@@ -1143,16 +1145,16 @@
       {
         "id": "CAM_08_NORTH_PORTAL",
         "label": "North Arrival Portal",
-        "source": "Blueprint R04",
+        "source": "Blueprint R07",
         "position": [
-          0,
+          1.15,
           2.5,
-          -18
+          -18.0
         ],
         "target": [
-          0,
+          1.15,
           2.2,
-          -9
+          -8.925
         ],
         "focal_mm": 28,
         "sensor_width_mm": 36,
@@ -1175,9 +1177,9 @@
           "en": "Circular oculus"
         },
         "anchor_gltf_y_up_m": [
-          0,
-          11.4,
-          0
+          0.0,
+          11.36,
+          -0.0
         ],
         "camera_preset": "CAM_05_OCULUS_SALON"
       },
@@ -1189,9 +1191,9 @@
           "en": "22.5° oblique cantilever"
         },
         "anchor_gltf_y_up_m": [
-          16.537444,
+          -13.795255,
           4.6,
-          -6.850033
+          12.425013
         ],
         "camera_preset": "CAM_04_AERIAL_PALMERAIE"
       },
@@ -1203,9 +1205,9 @@
           "en": "Voronoi façade"
         },
         "anchor_gltf_y_up_m": [
-          -2.074553,
+          -1.9789,
           6.45,
-          8.057216
+          8.2882
         ],
         "camera_preset": "CAM_03_MACRO_DENTELLE"
       },
@@ -1217,9 +1219,9 @@
           "en": "Helical stair"
         },
         "anchor_gltf_y_up_m": [
-          2.3,
-          2.7,
-          0
+          1.15,
+          1.43,
+          2.0
         ],
         "camera_preset": "CAM_05_OCULUS_SALON",
         "stair_views": [
@@ -1235,9 +1237,9 @@
           "en": "16 rooftop PV panels"
         },
         "anchor_gltf_y_up_m": [
-          8.268955,
-          8.51,
-          -7.213486
+          12.246396,
+          9.053937,
+          -11.13402
         ],
         "camera_preset": "CAM_04_AERIAL_PALMERAIE"
       },
@@ -1249,9 +1251,9 @@
           "en": "Sunken fire pit"
         },
         "anchor_gltf_y_up_m": [
-          -14,
-          -0.45,
-          14
+          -14.0,
+          0.1,
+          14.0
         ],
         "camera_preset": "CAM_01_HERO_GOLD"
       }
@@ -1264,29 +1266,29 @@
         "title_ar": "المدخل والواجهة المخرّمة",
         "mood": "day",
         "anchor_z_up_m": [
-          0,
-          9,
+          1.15,
+          8.925,
           2.2
         ],
         "anchor_gltf_y_up_m": [
-          0,
+          1.15,
           2.2,
-          -9
+          -8.925
         ],
         "camera_z_up_m": [
-          0,
-          18,
+          1.15,
+          18.0,
           2.5
         ],
         "camera_gltf_y_up_m": [
-          0,
+          1.15,
           2.5,
-          -18
+          -18.0
         ],
         "camera_direction_gltf_y_up": [
           0.0,
-          -0.033314830232638454,
-          0.9994449069791543
+          -0.033039803,
+          0.999454037
         ],
         "camera_preset": "CAM_08_NORTH_PORTAL",
         "title": {
@@ -1302,29 +1304,29 @@
         "title_ar": "أروقة الظل والضوء المائل",
         "mood": "day",
         "anchor_z_up_m": [
-          -2.0745528373285866,
-          -8.057216053025506,
+          -1.9789,
+          -8.2882,
           6.45
         ],
         "anchor_gltf_y_up_m": [
-          -2.074553,
+          -1.9789,
           6.45,
-          8.057216
+          8.2882
         ],
         "camera_z_up_m": [
-          0.35548695818973286,
-          -13.923851084472176,
-          6.5
+          0.432024,
+          -14.108627,
+          6.45
         ],
         "camera_gltf_y_up_m": [
-          0.355487,
-          6.5,
-          13.923851
+          0.432024,
+          6.45,
+          14.108627
         ],
         "camera_direction_gltf_y_up": [
-          -0.38263601758297044,
-          -0.01574607897742297,
-          -0.9237649804171413
+          -0.382671647,
+          -0.007861392,
+          -0.923850967
         ],
         "camera_preset": "CAM_03_MACRO_DENTELLE",
         "title": {
@@ -1341,28 +1343,28 @@
         "mood": "day_to_night_toggle",
         "anchor_z_up_m": [
           4.5,
-          -13,
+          -13.0,
           0.48
         ],
         "anchor_gltf_y_up_m": [
           4.5,
           0.48,
-          13
+          13.0
         ],
         "camera_z_up_m": [
-          -3.4,
-          -3.6,
-          2.2
+          1.8,
+          -3.7,
+          2.05
         ],
         "camera_gltf_y_up_m": [
-          -3.4,
-          2.2,
-          3.6
+          1.8,
+          2.05,
+          3.7
         ],
         "camera_direction_gltf_y_up": [
-          0.5341265900656906,
-          0.6283842236066949,
-          -0.5655458012460254
+          -0.323878677,
+          0.704436122,
+          -0.63156342
         ],
         "camera_preset": "CAM_05_OCULUS_SALON",
         "title": {
@@ -1378,29 +1380,29 @@
         "title_ar": "الجناح الرئيسي وتراس الأطلس",
         "mood": "night_2700k",
         "anchor_z_up_m": [
-          -14.07467142772778,
-          -6.2628766714268975,
-          5.4
+          -15.1768,
+          -3.602104,
+          5.2
         ],
         "anchor_gltf_y_up_m": [
-          -14.074671,
-          5.4,
-          6.262877
+          -15.1768,
+          5.2,
+          3.602104
         ],
         "camera_z_up_m": [
-          -10.891366511690144,
-          -6.892614562561471,
-          6.2
+          -11.326013,
+          -3.230159,
+          6.1
         ],
         "camera_gltf_y_up_m": [
-          -10.891367,
-          6.2,
-          6.892615
+          -11.326013,
+          6.1,
+          3.230159
         ],
         "camera_direction_gltf_y_up": [
-          -0.9453044378376275,
-          -0.26726130902165335,
-          -0.18700511357853114
+          -0.969479457,
+          -0.226585244,
+          0.093641387
         ],
         "camera_preset": "CAM_06_MASTER_SUITE",
         "title": {
@@ -1416,29 +1418,29 @@
         "title_ar": "الإطلالة البانورامية والملكية",
         "mood": "night_2700k",
         "anchor_z_up_m": [
-          0,
-          0,
-          5
+          0.0,
+          0.0,
+          5.0
         ],
         "anchor_gltf_y_up_m": [
-          0,
-          5,
-          0
+          0.0,
+          5.0,
+          -0.0
         ],
         "camera_z_up_m": [
-          -39,
-          -36,
-          33
+          -39.0,
+          -36.0,
+          33.0
         ],
         "camera_gltf_y_up_m": [
-          -39,
-          33,
-          36
+          -39.0,
+          33.0,
+          36.0
         ],
         "camera_direction_gltf_y_up": [
-          0.6396881806966597,
-          -0.4920678313051229,
-          -0.5904813975661475
+          0.640719817,
+          -0.489575655,
+          -0.591433677
         ],
         "camera_preset": "CAM_04_AERIAL_PALMERAIE",
         "title": {
@@ -1449,11 +1451,13 @@
       }
     ],
     "metrics": {
-      "triangles": 175450,
-      "meshes": 630,
-      "mesh_instances": 630,
-      "glb_bytes": 9780456,
-      "glb_payload_mb": 9.78
+      "triangles": 189970,
+      "meshes": 1177,
+      "mesh_instances": 1177,
+      "glb_bytes": 3684736,
+      "glb_payload_mb": 3.685,
+      "uncompressed_glb_bytes": 10345628,
+      "compression": "KHR_draco_mesh_compression"
     },
     "runtime_files": [
       "/assets/web3d/vendor/three/build/three.core.min.js",
@@ -1503,21 +1507,21 @@
           "en": "Stair · salon view"
         },
         "position": [
-          -3.5,
-          2.2,
+          -3.4,
+          2.15,
           3.5
         ],
         "target": [
-          1.7,
-          3,
-          0
+          1.6,
+          3.0,
+          0.2
         ],
         "focal_mm": 20,
         "sensor_width_mm": 36,
         "shift_x": 0,
         "shift_y": 0,
         "lighting": "day",
-        "source": "Blueprint R04"
+        "source": "Blueprint R07"
       },
       {
         "id": "STAIR_MEZZANINE",
@@ -1527,27 +1531,34 @@
           "en": "Stair · mezzanine view"
         },
         "position": [
-          -2.8,
+          -2.6,
           6.2,
-          -3.4
+          -3.5
         ],
         "target": [
-          1,
-          2.9,
-          0
+          0.8,
+          3.1,
+          0.2
         ],
         "focal_mm": 20,
         "sensor_width_mm": 36,
         "shift_x": 0,
         "shift_y": 0,
         "lighting": "day",
-        "source": "Blueprint R04"
+        "source": "Blueprint R07"
       }
     ],
     "walk_collision_url": "/assets/web3d/walk_collision.json",
     "walkthrough_url": "/explore.html",
-    "blueprint_revision": "R04",
-    "geometry_source": "Original CAD sheets; blueprint coordination R04"
+    "blueprint_revision": "R07",
+    "geometry_source": "Original CAD sheets; coordination proposal R07 (all 32 S01 columns; 4 open structural footing conflicts pending architectural/structural sign-off)",
+    "status": "coordination_proposal",
+    "open_structural_footing_conflicts": 4,
+    "disclaimer": {
+      "fr": "Révision R07 (Proposition de coordination) intégrant les 32 poteaux de la trame S01. Quatre conflits de semelles structurelles (massifs BFUP-Y1 à Y4 sur semelles C-B1, C-B3, C-F3 et C-F5) demeurent ouverts sous réserve d’approbation architecturale et structurelle.",
+      "en": "Revision R07 (Coordination Proposal) incorporating all 32 S01 structural columns. Four structural footing conflicts (BFUP-Y1 to Y4 footings overlapping pads C-B1, C-B3, C-F3, and C-F5) remain open pending architectural and structural sign-off.",
+      "ar": "المراجعة R07 (مقترح تنسيقي) تتضمّن كامل أعمدة الشبكة الإنشائية S01 البالغ عددها 32 عموداً، مع بقاء 4 تعارضات في قواعد الأساسات الإنشائية (تداخل قواعد الأعمدة المتفرّعة BFUP-Y1 إلى Y4 مع القواعد C-B1 وC-B3 وC-F3 وC-F5) بانتظار الاعتماد المعماري والإنشائي."
+    }
   },
   "author_assets": {
     "portrait_webp": "/assets/author/soultane_portrait.webp",

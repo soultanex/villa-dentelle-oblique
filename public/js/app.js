@@ -14,8 +14,8 @@ async function json(url,options){
  return r.json()
 }
 // A long-running server can still hold the pre-correction camera and collision data.
-const d=await json('/api/project').then(project=>project.web3d?.blueprint_revision
- ? project : json('/data/project_data.json?revision=R04')).catch(()=>{main.textContent=t(error)})
+const d=await json('/api/project').then(project=>project.web3d?.blueprint_revision==='R07'
+ ? project : json('/data/project_data.json?revision=R07')).catch(()=>{main.textContent=t(error)})
 if(d) build(d)
 else {
  window.villaPreloader?.fail()
@@ -66,7 +66,7 @@ function build({project,kpis:k,chapters,web3d:w,blueprints,modules,comparisons,r
  ${metric(tr('Panneaux solaires','Solar panels','ألواح شمسية'),k.pv_panels)}
  </dl>
  <div class="grid">${cards(modules,'module')}</div><p class="notes">${i(refs.source_note)} <bdi dir="ltr">${refs.codes.join(' · ')}</bdi></p></section>
- ${heading(3,l('Maquette R04 pour examen. L’entrée reste libre en D5 selon le plan A02. Le poteau indiqué au tableau de structure est absent de la maquette. Ce point reste à valider.','R04 review model. The entrance at D5 follows drawing A02. The column listed there in the structural schedule is omitted pending review.','نموذج R04 للمراجعة. تُرك المدخل عند D5 مفتوحًا وفق اللوحة A02. لم يُدرج العمود الوارد في الجدول الإنشائي بانتظار حسم التعارض.'))}
+ ${heading(3,l('Révision R07 (Proposition de coordination) intégrant les 32 poteaux de la trame S01. Quatre conflits de semelles structurelles (massifs BFUP-Y1 à Y4 sur semelles C-B1, C-B3, C-F3 et C-F5) demeurent ouverts sous réserve d’approbation architecturale et structurelle.','Revision R07 (Coordination Proposal) incorporating all 32 S01 structural columns. Four structural footing conflicts (BFUP-Y1 to Y4 footings overlapping pads C-B1, C-B3, C-F3, and C-F5) remain open pending architectural and structural sign-off.','المراجعة R07 (مقترح تنسيقي) تتضمّن كامل أعمدة الشبكة الإنشائية S01 البالغ عددها 32 عموداً، مع بقاء 4 تعارضات في قواعد الأساسات الإنشائية (تداخل قواعد الأعمدة المتفرّعة BFUP-Y1 إلى Y4 مع القواعد C-B1 وC-B3 وC-F3 وC-F5) بانتظار الاعتماد المعماري والإنشائي.'))}
  <div class="row lighting"><button data-lighting="day" aria-pressed="true">☼ ${l('Jour','Day','نهار')}</button><button data-lighting="night" aria-pressed="false">☾ ${l('Nuit','Night','ليل')}</button>
  <button id="overview" aria-pressed="true">${l('Vue d’ensemble','Overview','نظرة عامة')}</button>${exploreLink()}</div>
  <div id="stage" data-testid="viewer-stage"><output>${l('Chargement de la maquette…','Loading model…','جارٍ تحميل المجسّم…')}</output>
@@ -81,7 +81,7 @@ function build({project,kpis:k,chapters,web3d:w,blueprints,modules,comparisons,r
  <h3>${l('Points de vue','Camera views','زوايا الرؤية')}</h3><div class="cameras">${w.cameras.map((v,n)=>`<button data-camera="${v.id}" aria-pressed="false"><small>${num(n+1)}</small> ${i(v.title)}</button>`).join('')}</div>
  <h3>${l('Détails architecturaux','Architectural details','تفاصيل معمارية')}</h3><div class="row">${w.hotspots.map((v,n)=>`<button data-hotspot="${v.id}" aria-pressed="false">${num(n+1)} · ${i(v.title)}</button>`).join('')}</div>
  <details><summary>${l('Parcours guidé','Guided tour','جولة إرشادية')}</summary><div class="row">${w.tour_hotspots.map(v=>`<button data-tour="${v.id}" aria-pressed="false">${v.order} · ${i(v.title)}</button>`).join('')}</div></details></section>
- ${heading(4,l('Images de concept antérieures. La maquette mesurée R04 présente la géométrie issue des plans.','Earlier concept images. The measured R04 model shows the geometry derived from the drawings.','صور تصورية سابقة. يعرض نموذج R04 المقاس الأبعاد الهندسية المستمدة من المخططات.'))}<div class="row"><button data-filter="all">${l('Tout','All','الكل')}</button><button data-filter="exterior">${l('Extérieur','Exterior','الخارج')}</button><button data-filter="interior">${l('Intérieur','Interior','الداخل')}</button></div><div id="photos"></div></section>
+ ${heading(4,l('Images de concept antérieures. La maquette interactive R07 présente la géométrie de proposition de coordination issue des plans.','Earlier concept images. The interactive R07 model presents the coordination proposal geometry derived from the drawings.','صور تصورية سابقة. يعرض نموذج R07 التفاعلي الأبعاد الهندسية للمقترح التنسيقي المستمد من المخططات.'))}<div class="row"><button data-filter="all">${l('Tout','All','الكل')}</button><button data-filter="exterior">${l('Extérieur','Exterior','الخارج')}</button><button data-filter="interior">${l('Intérieur','Interior','الداخل')}</button></div><div id="photos"></div></section>
  ${heading(5,l('Le travertin de l’Atlas et le tadelakt sable répondent au turquoise du zellige de Fès.','Atlas travertine and sand tadelakt sit alongside turquoise zellige from Fez.','يجاور ترافرتين الأطلس والتادلاكت الرملي زليج فاس الفيروزي.'))}
  <div class="grid palette"><figure class="reveal">${image(moodboard,tr('Planche des matières de la villa','Villa material board','لوحة مواد الفيلا'))}</figure><div>${materials.map(v=>`<div class="chip"><b style="background:${v.hex}"></b><div>${i(v.title)}<p>${i(v.description)}</p>
  <div class="pbr">${v.pbr.roughness_range?l('Rugosité','Roughness','الخشونة'):l('Rugosité de l’eau','Water roughness','خشونة الماء')} <bdi dir="ltr">${v.pbr.roughness_range?.join('–')??v.pbr.water_roughness}</bdi></div></div><code dir="ltr">${v.hex}</code></div>`).join('')}</div></div></section>
